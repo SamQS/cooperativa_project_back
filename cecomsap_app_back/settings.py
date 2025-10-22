@@ -108,6 +108,9 @@ CORS_ALLOW_ALL_ORIGINS = True
 CORS_ALLOWED_ORIGINS = [
     "https://cecomsapapp-production.up.railway.app"
 ]
+CSRF_TRUSTED_ORIGINS = [
+    "https://cecomsapapp-production.up.railway.app",
+]
 
 # --- Default primary key field type ---
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
