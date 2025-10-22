@@ -10,7 +10,6 @@ from django.views.decorators.csrf import csrf_exempt
 import json
 
 
-
 @api_view(['POST'])
 def login_admin(request):
     email = request.data.get('email')
@@ -221,8 +220,8 @@ def crear_requisito(request):
     return Response(serializer.errors, status=400)
 
 @api_view(["DELETE"])
-def eliminar_requisito(request, pk):
-    requisito = RequisitoPlazoFijo.objects.get(id=pk) # pylint: disable=no-member
+def eliminar_requisito(request, id):
+    requisito = RequisitoPlazoFijo.objects.get(id=id) # pylint: disable=no-member
     requisito.delete()
     return Response(status=204)
 
@@ -243,8 +242,8 @@ def crear_requisitoMovil(request):
     return Response(serializer.errors, status=400)
 
 @api_view(["DELETE"])
-def eliminar_requisitoMovil(request, pk):
-    requisito = RequisitoMovible.objects.get(id=pk) # pylint: disable=no-member
+def eliminar_requisitoMovil(request, id):
+    requisito = RequisitoMovible.objects.get(id=id) # pylint: disable=no-member
     requisito.delete()
     return Response(status=204)
 
