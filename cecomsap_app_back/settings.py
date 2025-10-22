@@ -46,13 +46,10 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = "cecomsap_app_back.urls"
 
-# --- Frontend (React/Vite) ---
-FRONTEND_DIR = BASE_DIR / "dist" 
 
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [FRONTEND_DIR],  # 👈 permitimos servir index.html de Vite
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -99,18 +96,18 @@ USE_TZ = True
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-STATICFILES_DIRS = [
-    BASE_DIR / "dist",
-]
+
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = os.path.join(BASE_DIR, "media")
 
-# --- Archivos estáticos del frontend ---
-STATICFILES_DIRS = [FRONTEND_DIR]
+
 
 # --- CORS ---
 CORS_ALLOW_ALL_ORIGINS = True
+CORS_ALLOWED_ORIGINS = [
+    "https://cecomsapapp-production.up.railway.app"
+]
 
 # --- Default primary key field type ---
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
