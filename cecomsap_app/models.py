@@ -12,18 +12,17 @@ class AdminUser(models.Model):
 class EFAuditado(models.Model):
     nombre = models.CharField(max_length=200)
     descripcion = models.TextField(blank=True)
-    archivo = CloudinaryField(resource_type='raw', folder='ef_auditados', type='upload')
+    archivo = CloudinaryField(resource_type='raw', type='upload', folder='ef_auditados',)
     fecha_subida = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return str(self.nombre)
     
-   
     
 class EFTrimestrales(models.Model):
     nombre = models.CharField(max_length=200)
     descripcion = models.TextField(blank=True)
-    archivo = models.FileField(upload_to='ef_trimestrales/')
+    archivo = CloudinaryField(resource_type='raw', type='upload', folder='ef_trimestrales')
     fecha_subida = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
@@ -32,7 +31,7 @@ class EFTrimestrales(models.Model):
 class EFClasiRiesgos(models.Model):
     nombre = models.CharField(max_length=200)
     descripcion = models.TextField(blank=True)
-    archivo = models.FileField(upload_to='ef_clasificacion_de_riesgos/')
+    archivo = CloudinaryField(resource_type='raw', type='upload', folder='ef_clasificacion_de_riesgos')
     fecha_subida = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
@@ -40,7 +39,7 @@ class EFClasiRiesgos(models.Model):
 
 class EFMemoriaAnual(models.Model):
     nombre = models.CharField(max_length=200)
-    archivo = models.FileField(upload_to='ef_memoria_anual/')
+    archivo = CloudinaryField(resource_type='raw', type='upload', folder='ef_memoria_anual')
     fecha_subida = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
