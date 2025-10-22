@@ -1,4 +1,5 @@
 from django.db import models
+from cloudinary.models import CloudinaryField
 
 class AdminUser(models.Model):
     email = models.EmailField(unique=True)
@@ -10,7 +11,7 @@ class AdminUser(models.Model):
 class EFAuditado(models.Model):
     nombre = models.CharField(max_length=200)
     descripcion = models.TextField(blank=True)
-    archivo = models.FileField(upload_to='ef_auditados/')
+    archivo = CloudinaryField('ef_auditados')
     fecha_subida = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
