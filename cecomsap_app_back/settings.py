@@ -47,15 +47,16 @@ MIDDLEWARE = [
 ROOT_URLCONF = "cecomsap_app_back.urls"
 
 # --- Frontend (React/Vite) ---
-FRONTEND_DIR = BASE_DIR / "frontend" / "dist"
+FRONTEND_DIR = BASE_DIR / "dist" 
 
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [FRONTEND_DIR],  # 👈 Aquí agregamos la carpeta del build
+        "DIRS": [FRONTEND_DIR],  # 👈 permitimos servir index.html de Vite
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
+                "django.template.context_processors.debug",
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
@@ -95,8 +96,11 @@ USE_I18N = True
 USE_TZ = True
 
 # --- Archivos estáticos y media ---
-STATIC_URL = "static/"
-STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
+STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+STATICFILES_DIRS = [
+    FRONTEND_DIR,  # 👈 incluye el build de Vite (donde están CSS/JS)
+]
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = os.path.join(BASE_DIR, "media")
