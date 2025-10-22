@@ -2,8 +2,8 @@ from pathlib import Path
 import os
 import dj_database_url
 import cloudinary
-import cloudinary.uploader
-import cloudinary.api
+from django.conf import settings
+from django.conf.urls.static import static
 from dotenv import load_dotenv
 
 # --- Cargar variables de entorno ---
@@ -98,8 +98,9 @@ USE_TZ = True
 # --- Archivos estáticos y media ---
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+
 STATICFILES_DIRS = [
-    FRONTEND_DIR,  # 👈 incluye el build de Vite (donde están CSS/JS)
+    BASE_DIR / "dist",
 ]
 
 MEDIA_URL = "/media/"
