@@ -15,11 +15,16 @@ urlpatterns = [
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 # --- Servir React build (index.html y archivos estáticos) ---
-# Para que cualquier ruta no-API devuelva el index.html del build
 frontend_dir = os.path.join(settings.BASE_DIR, "frontend", "dist")
 
 urlpatterns += [
-    re_path(r"^(?!api/).*", TemplateView.as_view(template_name="index.html")),
+    re_path(
+        r"^(?!api/).*",
+        TemplateView.as_view(
+            template_name="index.html",
+            extra_context={"STATIC_URL": settings.STATIC_URL},
+        ),
+    ),
 ]
 
 # --- Servir archivos estáticos del build ---

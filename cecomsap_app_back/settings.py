@@ -6,7 +6,6 @@ import cloudinary.uploader
 import cloudinary.api
 from dotenv import load_dotenv
 
-
 # --- Cargar variables de entorno ---
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
@@ -25,11 +24,11 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    'rest_framework',
+    "rest_framework",
     "cecomsap_app",
-    'corsheaders',
-    'cloudinary',
-    'cloudinary_storage',
+    "corsheaders",
+    "cloudinary",
+    "cloudinary_storage",
 ]
 
 # --- Middleware ---
@@ -47,10 +46,13 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = "cecomsap_app_back.urls"
 
+# --- Frontend (React/Vite) ---
+FRONTEND_DIR = BASE_DIR / "frontend" / "dist"
+
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        "DIRS": [FRONTEND_DIR],  # 👈 Aquí agregamos la carpeta del build
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -99,32 +101,24 @@ STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
 MEDIA_URL = "/media/"
 MEDIA_ROOT = os.path.join(BASE_DIR, "media")
 
+# --- Archivos estáticos del frontend ---
+STATICFILES_DIRS = [FRONTEND_DIR]
+
 # --- CORS ---
 CORS_ALLOW_ALL_ORIGINS = True
 
 # --- Default primary key field type ---
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-cloudinary.config( 
-    cloud_name = os.getenv('CLOUDINARY_CLOUD_NAME'),
-    api_key = os.getenv('CLOUDINARY_API_KEY'),
-    api_secret = os.getenv('CLOUDINARY_API_SECRET'),
-    secure = True
+# --- Cloudinary ---
+cloudinary.config(
+    cloud_name=os.getenv("CLOUDINARY_CLOUD_NAME"),
+    api_key=os.getenv("CLOUDINARY_API_KEY"),
+    api_secret=os.getenv("CLOUDINARY_API_SECRET"),
+    secure=True,
 )
 
-DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
-STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
-MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
+DEFAULT_FILE_STORAGE = "cloudinary_storage.storage.MediaCloudinaryStorage"
 
-
-# Carpeta donde está el build de React
-FRONTEND_DIR = BASE_DIR / "frontend" / "dist"
-
-# Asegura que Django sirva los archivos estáticos del build
-STATICFILES_DIRS = [FRONTEND_DIR]
-
-# WhiteNoise para servir archivos estáticos en producción
-MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
-
-# WhiteNoise configuration
+# --- WhiteNoise para producción ---
 STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
