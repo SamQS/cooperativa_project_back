@@ -115,3 +115,16 @@ cloudinary.config(
 DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
 STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
+
+
+# Carpeta donde está el build de React
+FRONTEND_DIR = BASE_DIR / "frontend" / "dist"
+
+# Asegura que Django sirva los archivos estáticos del build
+STATICFILES_DIRS = [FRONTEND_DIR]
+
+# WhiteNoise para servir archivos estáticos en producción
+MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
+
+# WhiteNoise configuration
+STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
