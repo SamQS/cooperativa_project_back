@@ -1,7 +1,11 @@
 from pathlib import Path
 import os
 import dj_database_url
+import cloudinary
+import cloudinary.uploader
+import cloudinary.api
 from dotenv import load_dotenv
+
 
 # --- Cargar variables de entorno ---
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -23,6 +27,8 @@ INSTALLED_APPS = [
     'rest_framework',
     "cecomsap_app",
     'corsheaders',
+    'cloudinary',
+    'cloudinary_storage',
 ]
 
 # --- Middleware ---
@@ -96,3 +102,12 @@ CORS_ALLOW_ALL_ORIGINS = True
 
 # --- Default primary key field type ---
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+cloudinary.config( 
+    cloud_name = os.getenv('CLOUDINARY_CLOUD_NAME'),
+    api_key = os.getenv('CLOUDINARY_API_KEY'),
+    api_secret = os.getenv('CLOUDINARY_API_SECRET'),
+    secure = True
+)
+
+DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
