@@ -1,0 +1,1 @@
+web: gunicorn cecomsap_app_back.wsgi

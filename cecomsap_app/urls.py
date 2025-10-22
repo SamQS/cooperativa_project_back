@@ -1,0 +1,35 @@
+from django.urls import path
+from .views import listar_efauditados, crear_efauditado, eliminar_efauditado, login_admin, editar_efauditado, crear_eftrimestrales, listar_eftrimestrales, eliminar_eftrimestrales, editar_eftrimestrales, crear_efclasiRiesgos, listar_efclasiRiesgos, eliminar_efclasiRiesgos, editar_efclasiRiesgos, crear_efmemoriaAnual, listar_efmemoriaAnual, eliminar_efmemoriaAnual, editar_efmemoriaAnual, listar_requisitos, crear_requisito, eliminar_requisito, listar_requisitosMovil, crear_requisitoMovil, eliminar_requisitoMovil, lista_guiasFinanzas, crear_guiasFinanzas, eliminar_guiasFinanzas, lista_nuestrasVoces, crear_nuestrasVoces, eliminar_nuestrasVoces
+
+urlpatterns = [
+    path('login/', login_admin),
+    path('efauditados/', listar_efauditados),
+    path('efauditados/crear/', crear_efauditado),
+    path('efauditados/eliminar/<int:pk>/', eliminar_efauditado),
+    path('efauditados/editar/<int:pk>/', editar_efauditado),
+    path('eftrimestrales/', listar_eftrimestrales),
+    path('eftrimestrales/crear/', crear_eftrimestrales),
+    path('eftrimestrales/eliminar/<int:pk>/', eliminar_eftrimestrales),
+    path('eftrimestrales/editar/<int:pk>/', editar_eftrimestrales),
+    path('efclasiRiesgos/', listar_efclasiRiesgos),
+    path('efclasiRiesgos/crear/', crear_efclasiRiesgos),
+    path('efclasiRiesgos/eliminar/<int:pk>/', eliminar_efclasiRiesgos),
+    path('efclasiRiesgos/editar/<int:pk>/', editar_efclasiRiesgos),
+    path('efmemoriaAnual/', listar_efmemoriaAnual),
+    path('efmemoriaAnual/crear/', crear_efmemoriaAnual),
+    path('efmemoriaAnual/eliminar/<int:pk>/', eliminar_efmemoriaAnual),
+    path('efmemoriaAnual/editar/<int:pk>/', editar_efmemoriaAnual),
+    path("plazofijo/", listar_requisitos),
+    path("plazofijo/crear/", crear_requisito),
+    path("plazofijo/eliminar/<int:id>/", eliminar_requisito),
+    path("plazomovil/", listar_requisitosMovil),
+    path("plazomovil/crear/", crear_requisitoMovil),
+    path("plazomovil/eliminar/<int:id>/", eliminar_requisitoMovil),
+    path("finanzasguia/", lista_guiasFinanzas),
+    path("finanzasguia/crear/", crear_guiasFinanzas),   
+    path("finanzasguia/eliminar/<int:pk>/", eliminar_guiasFinanzas),
+    path("nuestrasvoces/", lista_nuestrasVoces),
+    path("nuestrasvoces/crear/", crear_nuestrasVoces),   
+    path("nuestrasvoces/eliminar/<int:pk>/", eliminar_nuestrasVoces),
+
+]
