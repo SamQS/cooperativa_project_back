@@ -2,6 +2,8 @@ from pathlib import Path
 import os
 import dj_database_url
 import cloudinary
+import cloudinary.uploader
+import cloudinary.api
 from django.conf import settings
 from django.conf.urls.static import static
 from dotenv import load_dotenv
