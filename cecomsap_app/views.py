@@ -10,6 +10,7 @@ from django.views.decorators.csrf import csrf_exempt
 import json
 
 
+
 @api_view(['POST'])
 def login_admin(request):
     email = request.data.get('email')
@@ -220,8 +221,8 @@ def crear_requisito(request):
     return Response(serializer.errors, status=400)
 
 @api_view(["DELETE"])
-def eliminar_requisito(request, id):
-    requisito = RequisitoPlazoFijo.objects.get(id=id) # pylint: disable=no-member
+def eliminar_requisito(request, pk):
+    requisito = RequisitoPlazoFijo.objects.get(id=pk) # pylint: disable=no-member
     requisito.delete()
     return Response(status=204)
 
@@ -242,8 +243,8 @@ def crear_requisitoMovil(request):
     return Response(serializer.errors, status=400)
 
 @api_view(["DELETE"])
-def eliminar_requisitoMovil(request, id):
-    requisito = RequisitoMovible.objects.get(id=id) # pylint: disable=no-member
+def eliminar_requisitoMovil(request, pk):
+    requisito = RequisitoMovible.objects.get(id=pk) # pylint: disable=no-member
     requisito.delete()
     return Response(status=204)
 
@@ -264,9 +265,9 @@ def crear_guiasFinanzas(request):
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 @api_view(['DELETE'])
-def eliminar_guiasFinanzas(request, id):
+def eliminar_guiasFinanzas(request, pk):
     try:
-        guia = GuiaFinanzas.objects.get(id=id) # pylint: disable=no-member
+        guia = GuiaFinanzas.objects.get(id=pk) # pylint: disable=no-member
         guia.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
     except GuiaFinanzas.DoesNotExist: # pylint: disable=no-member
@@ -289,9 +290,9 @@ def crear_nuestrasVoces(request):
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 @api_view(['DELETE'])
-def eliminar_nuestrasVoces(request, id):
+def eliminar_nuestrasVoces(request, pk):
     try:
-        guia = NuestrasVoces.objects.get(id=id) # pylint: disable=no-member
+        guia = NuestrasVoces.objects.get(id=pk) # pylint: disable=no-member
         guia.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
     except NuestrasVoces.DoesNotExist: # pylint: disable=no-member
