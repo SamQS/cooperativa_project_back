@@ -11,7 +11,7 @@ class AdminUser(models.Model):
 class EFAuditado(models.Model):
     nombre = models.CharField(max_length=200)
     descripcion = models.TextField(blank=True)
-    archivo = CloudinaryField('ef_auditados')
+    archivo = CloudinaryField(resource_type='raw', folder='ef_auditados')
     fecha_subida = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
