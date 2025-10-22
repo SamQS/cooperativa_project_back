@@ -18,18 +18,7 @@ class EFAuditado(models.Model):
     def __str__(self):
         return str(self.nombre)
     
-    def save(self, *args, **kwargs):
-        # Si es un archivo nuevo
-        if self.archivo and not self.archivo.public_id.startswith('ef_auditados/'): # pylint: disable=no-member
-            resultado = upload(
-                self.archivo.file, # pylint: disable=no-member
-                resource_type="raw",
-                folder="ef_auditados",
-                upload_preset="public_upload",  # 🔹 aquí se usa el preset público
-            )
-            self.archivo.name = resultado["public_id"]
-        super().save(*args, **kwargs)
-    
+   
     
 class EFTrimestrales(models.Model):
     nombre = models.CharField(max_length=200)
