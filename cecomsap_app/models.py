@@ -62,7 +62,7 @@ class RequisitoMovible(models.Model):
 
 class GuiaFinanzas(models.Model):
     titulo = models.CharField(max_length=255)
-    paginas = models.CharField(max_length=50)
+    paginas = models.IntegerField(blank=True, null=True) 
     link = models.URLField(blank=True, null=True)
     imagen = CloudinaryField(resource_type='image', type='upload', folder="guias_finanzas/imagenes/", blank=True, null=True)
     archivo = CloudinaryField(resource_type='image', type='upload', folder="guias_finanzas/archivos/", blank=True, null=True)
