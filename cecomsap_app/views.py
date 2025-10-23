@@ -247,6 +247,20 @@ def eliminar_requisitoMovil(request, id):
     requisito.delete()
     return Response(status=204)
 
+@api_view(['PUT'])
+def editar_guiasFinanzas(request, pk):
+    try:
+        guia = GuiaFinanzas.objects.get(id=pk)  # pylint: disable=no-member
+    except GuiaFinanzas.DoesNotExist:  # pylint: disable=no-member
+        return Response({'error': 'No encontrado'}, status=status.HTTP_404_NOT_FOUND)
+
+    serializer = GuiaFinanzasSerializer(guia, data=request.data, partial=True)
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data, status=status.HTTP_200_OK)
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
 
 #Guia de Finanzas
 @api_view(['GET'])
@@ -271,6 +285,8 @@ def eliminar_guiasFinanzas(request, pk):
         return Response(status=status.HTTP_204_NO_CONTENT)
     except GuiaFinanzas.DoesNotExist: # pylint: disable=no-member
         return Response({'error': 'No encontrado'}, status=status.HTTP_404_NOT_FOUND)
+
+
     
 
 # Nuestras Voces
