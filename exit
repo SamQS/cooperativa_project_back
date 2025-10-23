@@ -1,0 +1,48 @@
+[33m8bac96d[m[33m ([m[1;36mHEAD -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m Cambio Visuales
+[33m2071270[m Confirmar csrf_exempt en enviar_correo16
+[33ma8b4956[m Confirmar csrf_exempt en enviar_correo15
+[33m2135f13[m Confirmar csrf_exempt en enviar_correo14
+[33m412f0ec[m Confirmar csrf_exempt en enviar_correo13
+[33m6f92e15[m Confirmar csrf_exempt en enviar_correo12
+[33m2d6b0a3[m Confirmar csrf_exempt en enviar_correo11
+[33m3e1509b[m Confirmar csrf_exempt en enviar_correo10
+[33m17d65c8[m Confirmar csrf_exempt en enviar_correo09
+[33m9cd8a06[m Confirmar csrf_exempt en enviar_correo08
+[33m0f8d2dc[m Confirmar csrf_exempt en enviar_correo07
+[33mb1d783f[m Confirmar csrf_exempt en enviar_correo06
+[33m19b0fd2[m Confirmar csrf_exempt en enviar_correo05
+[33m611f3ff[m Confirmar csrf_exempt en enviar_correo04
+[33m11e99c7[m Confirmar csrf_exempt en enviar_correo03
+[33m99034bf[m Cambios Form Correo 13
+[33m84b007c[m Cambios Form Correo 12
+[33m4a5e1d5[m Cambios Form Correo 11
+[33m94fb84e[m Cambios Form Correo 10
+[33mb0de5ac[m Cambios Form Correo 09
+[33med74593[m Cambios Form Correo 08
+[33mc0ab052[m Cambios Form Correo 07
+[33mc422cdf[m Cambios Form Correo 06
+[33ma2c5347[m Cambios Form Correo 05
+[33m0b670f0[m Cambios Form Correo 04
+[33m2a5bcb2[m Cambios Form Correo 03
+[33ma5bab31[m Cambios Form Correo 02
+[33mecc6a0c[m Cambios Form Correo
+[33m49bdd41[m cambios Models9
+[33m6c66690[m cambios Models8
+[33mab16a22[m cambios Models7
+[33mee55735[m cambios Models6
+[33m374abf3[m cambios Models5
+[33m338ecdc[m cambios Models4
+[33m080a7b6[m cambios Models3
+[33m865e31c[m cambios Models2
+[33mc877710[m cambios Models
+[33m9969aa6[m Arreglos Menores1
+[33m6bd815f[m Arreglos Menores
+[33m98e0b3c[m Serve frontend with Django3
+[33me9df239[m Serve frontend with Django2
+[33m47fe8a2[m Serve frontend with Django
+[33m1a8abec[m Integrate React build with Django and WhiteNoise
+[33m3f0392d[m Fix CSRF trusted origins for Railway
+[33m96ac378[m Enable admin static files2
+[33m3689e02[m Enable admin static files
+[33m25247be[m Integrate Cloudinary for media storage
+[33md9eaa84[m Deploy backend Django en Railway
