@@ -13,7 +13,3 @@ urlpatterns = [
 if settings.DEBUG:
     urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
-# Cualquier otra ruta = frontend
-urlpatterns += [
-    re_path(r'^(?!api/|static/|media/|assets/).*$', TemplateView.as_view(template_name='index.html')),
-]
