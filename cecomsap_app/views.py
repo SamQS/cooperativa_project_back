@@ -317,7 +317,7 @@ def eliminar_nuestrasVoces(request, pk):
 #Carrusel Home
 @api_view(['GET'])
 def lista_carruselHome(request):
-    items = CarruselHome.objects.all().order_by('-id') # pylint: disable=no-member
+    items = CarruselHome.objects.all().order_by('id') # pylint: disable=no-member
     serializer = CarruselHomeSerializer(items, many=True)
     return Response(serializer.data)
 
