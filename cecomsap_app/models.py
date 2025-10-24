@@ -80,3 +80,10 @@ class NuestrasVoces(models.Model):
 
     def __str__(self):
         return str(self.titulo)
+    
+class CarruselHome(models.Model):
+    titulo = models.CharField(max_length=255)
+    imagen = CloudinaryField(resource_type='image', type='upload', folder="carrusel_home/")
+
+    def __str__(self):
+        return str(self.titulo)

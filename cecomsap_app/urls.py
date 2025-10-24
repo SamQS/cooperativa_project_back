@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import listar_efauditados, crear_efauditado, eliminar_efauditado, login_admin, editar_efauditado, crear_eftrimestrales, listar_eftrimestrales, eliminar_eftrimestrales, editar_eftrimestrales, crear_efclasiRiesgos, listar_efclasiRiesgos, eliminar_efclasiRiesgos, editar_efclasiRiesgos, crear_efmemoriaAnual, listar_efmemoriaAnual, eliminar_efmemoriaAnual, editar_efmemoriaAnual, listar_requisitos, crear_requisito, eliminar_requisito, listar_requisitosMovil, crear_requisitoMovil, eliminar_requisitoMovil, lista_guiasFinanzas, crear_guiasFinanzas, eliminar_guiasFinanzas,editar_guiasFinanzas, lista_nuestrasVoces, crear_nuestrasVoces, eliminar_nuestrasVoces
+from .views import listar_efauditados, crear_efauditado, eliminar_efauditado, login_admin, editar_efauditado, crear_eftrimestrales, listar_eftrimestrales, eliminar_eftrimestrales, editar_eftrimestrales, crear_efclasiRiesgos, listar_efclasiRiesgos, eliminar_efclasiRiesgos, editar_efclasiRiesgos, crear_efmemoriaAnual, listar_efmemoriaAnual, eliminar_efmemoriaAnual, editar_efmemoriaAnual, listar_requisitos, crear_requisito, eliminar_requisito, listar_requisitosMovil, crear_requisitoMovil, eliminar_requisitoMovil, lista_guiasFinanzas, crear_guiasFinanzas, eliminar_guiasFinanzas,editar_guiasFinanzas, lista_nuestrasVoces, crear_nuestrasVoces, eliminar_nuestrasVoces, lista_carruselHome, crear_carruselHome, eliminar_carruselHome
 
 urlpatterns = [
     path('login/', login_admin),
@@ -32,5 +32,8 @@ urlpatterns = [
     path("nuestrasvoces/", lista_nuestrasVoces),
     path("nuestrasvoces/crear/", crear_nuestrasVoces),   
     path("nuestrasvoces/eliminar/<int:pk>/", eliminar_nuestrasVoces),
+    path("carruselhome/", lista_carruselHome),
+    path("carruselhome/crear/", crear_carruselHome),
+    path("carruselhome/eliminar/<int:pk>/", eliminar_carruselHome),
 
 ]

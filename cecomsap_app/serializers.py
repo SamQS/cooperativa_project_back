@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import EFAuditado, EFTrimestrales, EFClasiRiesgos, EFMemoriaAnual, RequisitoPlazoFijo, RequisitoMovible, GuiaFinanzas, NuestrasVoces
+from .models import EFAuditado, EFTrimestrales, EFClasiRiesgos, EFMemoriaAnual, RequisitoPlazoFijo, RequisitoMovible, GuiaFinanzas, NuestrasVoces, CarruselHome
 
 class EFAuditadoSerializer(serializers.ModelSerializer):
     class Meta:
@@ -40,4 +40,9 @@ class GuiaFinanzasSerializer(serializers.ModelSerializer):
 class NuestrasVocesSerializer(serializers.ModelSerializer):
     class Meta:
         model = NuestrasVoces
+        fields = '__all__'
+
+class CarruselHomeSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CarruselHome
         fields = '__all__'

@@ -2,8 +2,8 @@ from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny
-from .models import AdminUser, EFAuditado, EFTrimestrales, EFClasiRiesgos, EFMemoriaAnual, RequisitoPlazoFijo, RequisitoMovible, GuiaFinanzas, NuestrasVoces
-from .serializers import EFAuditadoSerializer, EFTrimestralesSerializer, EFClasiRiesgosSerializer, EFMemoriaAnualSerializer, RequisitoPlazoFijoSerializer, RequisitoMovibleSerializer, GuiaFinanzasSerializer, NuestrasVocesSerializer
+from .models import AdminUser, EFAuditado, EFTrimestrales, EFClasiRiesgos, EFMemoriaAnual, RequisitoPlazoFijo, RequisitoMovible, GuiaFinanzas, NuestrasVoces, CarruselHome
+from .serializers import EFAuditadoSerializer, EFTrimestralesSerializer, EFClasiRiesgosSerializer, EFMemoriaAnualSerializer, RequisitoPlazoFijoSerializer, RequisitoMovibleSerializer, GuiaFinanzasSerializer, NuestrasVocesSerializer, CarruselHomeSerializer
 from django.core.mail import send_mail, BadHeaderError
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
@@ -289,7 +289,7 @@ def eliminar_guiasFinanzas(request, pk):
 
     
 
-# Nuestras Voces
+#Nuestras Voces
 @api_view(['GET'])
 def lista_nuestrasVoces(request):
     guias = NuestrasVoces.objects.all().order_by('-id') # pylint: disable=no-member
@@ -311,4 +311,29 @@ def eliminar_nuestrasVoces(request, pk):
         guia.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
     except NuestrasVoces.DoesNotExist: # pylint: disable=no-member
+        return Response({'error': 'No encontrado'}, status=status.HTTP_404_NOT_FOUND)
+
+
+#Carrusel Home
+@api_view(['GET'])
+def lista_carruselHome(request):
+    items = CarruselHome.objects.all().order_by('-id') # pylint: disable=no-member
+    serializer = CarruselHomeSerializer(items, many=True)
+    return Response(serializer.data)
+
+@api_view(['POST'])
+def crear_carruselHome(request):
+    serializer = CarruselHomeSerializer(data=request.data)
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+@api_view(['DELETE'])
+def eliminar_carruselHome(request, pk):
+    try:
+        item = CarruselHome.objects.get(id=pk) # pylint: disable=no-member
+        item.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+    except CarruselHome.DoesNotExist: # pylint: disable=no-member
         return Response({'error': 'No encontrado'}, status=status.HTTP_404_NOT_FOUND)
